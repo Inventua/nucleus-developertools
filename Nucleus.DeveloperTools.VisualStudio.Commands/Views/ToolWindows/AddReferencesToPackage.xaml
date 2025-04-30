@@ -8,7 +8,7 @@
   xmlns:toolkit="clr-namespace:Community.VisualStudio.Toolkit;assembly=Community.VisualStudio.Toolkit"
   toolkit:Themes.UseVsTheme="True"
   mc:Ignorable="d"
-  Width="600"
+  Width="650"
   Height="400"
   MinHeight="200"
   MinWidth="300"
@@ -21,18 +21,25 @@
   <Grid Margin="8">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-		<Label Grid.Row="0" Content="New References" FontWeight="Bold" />
+    <CheckBox 
+      Grid.Row="0" 
+      IsChecked="{Binding CopyLocalLockFileAssemblies}"
+      Content="Make NuGet package dependencies available for Nucleus extension packaging (CopyLocalLockFileAssemblies)" 
+      Margin="4,4,0,4"></CheckBox>
     
-    <Label Grid.Row="1" Content="There are no references to add." Visibility="{Binding IsNewReferencesWarningVisible}" />
+		<Label Grid.Row="1" Content="New References" FontWeight="Bold" />
+    
+    <Label Grid.Row="2" Content="There are no references to add." Visibility="{Binding IsNewReferencesWarningVisible}" />
 
     <ListView 
-      Grid.Row="1"
+      Grid.Row="2"
       ItemsSource="{Binding NewReferences}" 
       Padding="4"       
       Visibility="{Binding IsNewReferencesListVisible}">
@@ -45,17 +52,17 @@
               </DataTemplate>
             </GridViewColumn.CellTemplate>
           </GridViewColumn>
-          <GridViewColumn DisplayMemberBinding="{Binding FileName}" Header="Name" Width="400" />
+          <GridViewColumn DisplayMemberBinding="{Binding FileName}" Header="Name" Width="500" />
           <GridViewColumn DisplayMemberBinding="{Binding Version}" Header="Version" Width="100" />
         </GridView>
       </ListView.View>
     </ListView>
 
-    <Label Grid.Row="2" Content="Existing References" FontWeight="Bold" Margin="0,8,0,0" />
+    <Label Grid.Row="3" Content="Existing References" FontWeight="Bold" Margin="0,8,0,0" />
 
-    <Label Grid.Row="3" Content="There are no existing references" Visibility="{Binding IsExistingReferencesWarningVisible}" />
+    <Label Grid.Row="4" Content="There are no existing references" Visibility="{Binding IsExistingReferencesWarningVisible}" />
     <ListView 
-      Grid.Row="3"
+      Grid.Row="4"
       ItemsSource="{Binding ExistingReferences}" 
       Padding="4" Visibility="{Binding IsExistingReferencesListVisible}">
       <ListView.View>
@@ -66,7 +73,7 @@
       </ListView.View>
     </ListView>
 
-    <StackPanel Orientation="Horizontal" Grid.Row="4" Margin="0,12,0,0" HorizontalAlignment="Right" >
+    <StackPanel Orientation="Horizontal" Grid.Row="5" Margin="0,12,0,0" HorizontalAlignment="Right" >
       <Button Content="OK" Click="OK_Clicked" Margin="0,0,8,0" />
       <Button Content="Cancel" Click="Cancel_Clicked" />
     </StackPanel>

@@ -11,6 +11,8 @@ namespace Nucleus.DeveloperTools.VisualStudio.Commands.ViewModels;
 
 public class AddReferencesToPackage
 {
+  public Boolean CopyLocalLockFileAssemblies { get; set; }
+
   public IEnumerable<Models.ProjectReference> ExistingReferences { get; set; }
   public IEnumerable<Models.ProjectReference> NewReferences { get; set; }
 

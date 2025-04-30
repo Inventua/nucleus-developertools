@@ -101,7 +101,7 @@ internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
   }
 
   /// <summary>
-  /// Returns whether any of the selected file are in the package manifest.
+  /// Returns whether any of the selected files are in the package manifest.
   /// </summary>
   /// <returns></returns>
   private Boolean AreAnySelectedFilesValidForManifest()
