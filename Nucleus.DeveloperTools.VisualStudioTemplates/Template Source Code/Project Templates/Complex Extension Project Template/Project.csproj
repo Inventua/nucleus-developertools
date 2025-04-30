@@ -2,11 +2,20 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
 		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-		<DisableFastUpToDateCheck>True</DisableFastUpToDateCheck>
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
 		<RootNamespace>$nucleus.extension.namespace$</RootNamespace>
 		<EnableDefaultContentItems>false</EnableDefaultContentItems>
 		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <AssemblyName>$nucleus.extension.namespace$</AssemblyName>
+
+    <!-- 
+    If you are referencing packages that need to be deployed with your extension, set CopyLocalLockFileAssemblies to true so that MSBUILD 
+    copies referenced assemblies to your build output directory. 
+    When you do a release build, assemblies which are included in your package.xml are added to the zip automatically, but they need to be 
+    in your build output directory so they are available for copying.
+    Simple extensions with no special package references can leave CopyLocalLockFileAssemblies set to false.
+    -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     
     <!-- 
       Set RazorCompileOnBuild to true if you want your views to be compiled into your assembly (improves first-time view performance). .cshtml files 

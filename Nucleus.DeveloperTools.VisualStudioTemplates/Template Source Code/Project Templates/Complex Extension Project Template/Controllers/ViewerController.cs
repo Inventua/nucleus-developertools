@@ -11,34 +11,33 @@ using Nucleus.Abstractions.Managers;
 using Nucleus.Extensions;
 using $nucleus.extension.namespace$.Models;
 
-namespace $nucleus.extension.namespace$.Controllers
+namespace $nucleus.extension.namespace$.Controllers;
+
+[Extension("$nucleus.extension.name$")]
+public class $nucleus.extension.name$ViewerController : Controller
 {
-	[Extension("$nucleus.extension.name$")]
-	public class $nucleus.extension.name$ViewerController : Controller
-	{
-		private Context Context { get; }
-		private IPageModuleManager PageModuleManager { get; }
-		private $nucleus.extension.name$Manager $nucleus.extension.name$Manager { get; }
+	private Context Context { get; }
+	private IPageModuleManager PageModuleManager { get; }
+	private $nucleus.extension.name$Manager $nucleus.extension.name$Manager { get; }
 		
-		public $nucleus.extension.name$ViewerController(Context Context, IPageModuleManager pageModuleManager, $nucleus.extension.name$Manager $nucleus.extension.name.camelcase$Manager)
-		{
-			this.Context = Context;
-			this.PageModuleManager = pageModuleManager;
-			this.$nucleus.extension.name$Manager = $nucleus.extension.name.camelcase$Manager;			
-		}
+	public $nucleus.extension.name$ViewerController(Context Context, IPageModuleManager pageModuleManager, $nucleus.extension.name$Manager $nucleus.extension.name.camelcase$Manager)
+	{
+		this.Context = Context;
+		this.PageModuleManager = pageModuleManager;
+		this.$nucleus.extension.name$Manager = $nucleus.extension.name.camelcase$Manager;			
+	}
 
-		[HttpGet]
-		public ActionResult Index()
-		{
-			return View("Viewer", BuildViewModel());
-		}
+	[HttpGet]
+	public ActionResult Index()
+	{
+		return View("Viewer", BuildViewModel());
+	}
 
-		private ViewModels.Viewer BuildViewModel()
-		{
-			ViewModels.Viewer viewModel = new();
+	private ViewModels.Viewer BuildViewModel()
+	{
+		ViewModels.Viewer viewModel = new();
 
-			viewModel.GetSettings(this.Context.Module);
-			return viewModel;
-		}
+		viewModel.GetSettings(this.Context.Module);
+		return viewModel;
 	}
 }

@@ -8,10 +8,9 @@ using Nucleus.Abstractions.Models.FileSystem;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Nucleus.Abstractions.Models;
 
-namespace $nucleus.extension.namespace$.ViewModels
-{
-	public class Settings : Models.Settings
-	{		
+namespace $nucleus.extension.namespace$.ViewModels;
 
-	}
+public class Settings : Models.Settings
+{		
+
 }

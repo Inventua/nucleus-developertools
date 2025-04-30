@@ -9,10 +9,9 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 using $nucleus.extension.namespace$.Models;
 using Nucleus.Abstractions.Models;
 
-namespace $nucleus.extension.namespace$.ViewModels
-{
-	public class Settings : Models.Settings
-	{		
+namespace $nucleus.extension.namespace$.ViewModels;
 
-	}
+public class Settings : Models.Settings
+{		
+
 }

@@ -10,17 +10,16 @@ using $nucleus.extension.namespace$.DataProviders;
 
 [assembly:HostingStartup(typeof($nucleus.extension.namespace$.Startup))]
 
-namespace $nucleus.extension.namespace$
+namespace $nucleus.extension.namespace$;
+
+public class Startup : IHostingStartup
 {
-	public class Startup : IHostingStartup
+	public void Configure(IWebHostBuilder builder)
 	{
-		public void Configure(IWebHostBuilder builder)
+		builder.ConfigureServices((context, services) => 
 		{
-			builder.ConfigureServices((context, services) => 
-			{
-				services.AddSingleton<$nucleus.extension.name$Manager>();
-				services.AddDataProvider<I$nucleus.extension.name$DataProvider, DataProviders.$nucleus.extension.name$DataProvider, DataProviders.$nucleus.extension.name$DbContext > (context.Configuration);
-			});
-		}
+			services.AddSingleton<$nucleus.extension.name$Manager>();
+			services.AddDataProvider<I$nucleus.extension.name$DataProvider, DataProviders.$nucleus.extension.name$DataProvider, DataProviders.$nucleus.extension.name$DbContext > (context.Configuration);
+		});
 	}
 }

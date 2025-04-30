@@ -7,10 +7,9 @@ using System.Threading.Tasks;
 using Nucleus.Abstractions.Models.FileSystem;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
-namespace $nucleus.extension.namespace$.ViewModels
+namespace $nucleus.extension.namespace$.ViewModels;
+
+public class Viewer : Models.Settings
 {
-	public class Viewer : Models.Settings
-	{
 		
-	}
 }
