@@ -3,7 +3,7 @@ using System.Security.Cryptography.X509Certificates;
 using Microsoft.Build.Framework;
 using Nucleus.DeveloperTools.MSBuild.Properties;
 using Nucleus.DeveloperTools.Shared;
-using Nucleus.Packaging.Signing;
+using Nucleus.Packaging;
 
 namespace Nucleus.DeveloperTools.MSBuild
 {
@@ -55,10 +55,9 @@ namespace Nucleus.DeveloperTools.MSBuild
           X509Store x509Store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
           x509Store.Open(OpenFlags.OpenExistingOnly);
           
-            X509Certificate2Collection x509Certificate2Collection = x509Store.Certificates.Find(X509FindType.FindBySerialNumber, this.CertificateIdentity.ItemSpec, validOnly: false);
+          X509Certificate2Collection x509Certificate2Collection = x509Store.Certificates.Find(X509FindType.FindBySerialNumber, this.CertificateIdentity.ItemSpec, validOnly: false);
 
-
-            ExtensionPackageSigning.Sign(this.ZipFile.ItemSpec, this.PackageFile.ItemSpec, this.CertificateIdentity.ItemSpec, this.AllowInvalidCertificates);
+          Signing.Sign(this.ZipFile.ItemSpec, this.PackageFile.ItemSpec, this.CertificateIdentity.ItemSpec, this.AllowInvalidCertificates);
         }
         else
         {
