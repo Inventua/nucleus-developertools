@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Inventua.Nucleus.Packaging" Version="3.0.0.5-alpha-1.4" />
+    <PackageReference Include="Inventua.Nucleus.Packaging" Version="3.0.0.5-alpha-1.5" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.8" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
   </ItemGroup>
