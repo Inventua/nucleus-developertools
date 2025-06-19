@@ -8,10 +8,12 @@ using Nucleus.DeveloperTools.Shared;
 
 namespace Nucleus.DeveloperTools.VisualStudio.Commands;
 
+/// <summary>
+/// Command to add project references (dependencies) to the package.xml (manifest) file in a Nucleus extension project.
+/// </summary>
 [Command(PackageIds.AddDependenciesToPackageCommand)]
 internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPackage>
 {
-  private const string MANIFEST_FILENAME = "package.xml";
   private static readonly string[] NUCLEUS_REFERENCE_SEARCH_PATHS = ["", "bin\\", "bin\\{environment}"];
   private const string NUCLEUS_PATH_ENV_VARIABLE = "NUCLEUS_PATH";
   private const string NUCLEUS_MAIN_ASSEMBLY_NAME = "Nucleus.Web.dll";
@@ -52,7 +54,7 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
         }
       }
 
-      List<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.Binaries);
+      IEnumerable<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.Binaries);
 
       // get a list of references which are already in the manifest
       IEnumerable<Models.ProjectReference> existingReferences = references
@@ -90,14 +92,18 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
     }
   }
 
+  /// <summary>
+  /// Get the value of the CopyLocalLockFileAssemblies property from the project (csproj) file.
+  /// </summary>
+  /// <param name="project"></param>
+  /// <returns></returns>
   private Boolean GetCopyLocalLockFileAssemblies(VSLangProj.VSProject project)
   {
     // https://github.com/MicrosoftDocs/visualstudio-docs/blob/main/docs/extensibility/saving-data-in-project-files.md
     ThreadHelper.ThrowIfNotOnUIThread();
 
     IVsSolution solution = (IVsSolution)Microsoft.VisualStudio.Shell.Package.GetGlobalService(typeof(SVsSolution));
-    IVsHierarchy hierarchy;
-    solution.GetProjectOfUniqueName(this.DTE.GetSelectedProject().UniqueName, out hierarchy);
+    solution.GetProjectOfUniqueName(this.DTE.GetSelectedProject().UniqueName, out IVsHierarchy hierarchy);
     IVsBuildPropertyStorage projectStorage = hierarchy as IVsBuildPropertyStorage;
         
     projectStorage.GetPropertyValue("CopyLocalLockFileAssemblies", string.Empty, (uint)_PersistStorageType.PST_PROJECT_FILE, out string value);
@@ -112,6 +118,11 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
     return default;
   }
 
+  /// <summary>
+  /// Set the value of the CopyLocalLockFileAssemblies property in the project (csproj) file.
+  /// </summary>
+  /// <param name="project"></param>
+  /// <param name="value"></param>
   private void SetCopyLocalLockFileAssemblies(VSLangProj.VSProject project, Boolean value)
   {
     // https://github.com/MicrosoftDocs/visualstudio-docs/blob/main/docs/extensibility/saving-data-in-project-files.md
@@ -119,8 +130,7 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
     ThreadHelper.ThrowIfNotOnUIThread();
 
     IVsSolution solution = (IVsSolution)Microsoft.VisualStudio.Shell.Package.GetGlobalService(typeof(SVsSolution));
-    IVsHierarchy hierarchy;
-    solution.GetProjectOfUniqueName(this.DTE.GetSelectedProject().UniqueName, out hierarchy);
+    solution.GetProjectOfUniqueName(this.DTE.GetSelectedProject().UniqueName, out IVsHierarchy hierarchy);
     IVsBuildPropertyStorage projectStorage = hierarchy as IVsBuildPropertyStorage;
 
     ErrorHandler.ThrowOnFailure
@@ -129,6 +139,11 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
     );
   }
 
+  /// <summary>
+  /// Get the output path for the project, "bin\{configuration}\{targetFramework}".
+  /// </summary>
+  /// <param name="project"></param>
+  /// <returns></returns>
   private string GetProjectOutputPath(VSLangProj.VSProject project)
   {
     ThreadHelper.ThrowIfNotOnUIThread();
@@ -141,10 +156,16 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
     return path;
   }
 
+  /// <summary>
+  /// Get a list of assembly files for the specified project. This includes the main assembly file and any associated WebAssembly files (.wasm, .wasm.gz, .wasm.br).
+  /// </summary>
+  /// <param name="projectOutputPath"></param>
+  /// <param name="reference"></param>
+  /// <returns></returns>
   private List<Models.ProjectReference> GetAssemblyFiles(string projectOutputPath, VSLangProj.Reference reference)
   {
     List<Models.ProjectReference> assemblyFiles = [ new (reference, System.IO.Path.GetFileName(reference.AssemblyFileName())) ];
-
+    
     string[] filenames = 
     [
       System.IO.Path.GetFileNameWithoutExtension(reference.AssemblyFileName()) + ".wasm", 
@@ -219,7 +240,7 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
 
       if (this.DTE.SelectedItems.Item(1).Project?.Object is not VSLangProj.VSProject project) return false;
 
-      List<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.Binaries);
+      IEnumerable<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.Binaries);
       foreach (VSLangProj.Reference reference in project.References)
       {
         // find any references that are not part of .net core, and are not shipped with Nucleus
@@ -238,49 +259,49 @@ internal sealed class AddDependenciesToPackage : BaseCommand<AddDependenciesToPa
     return false;
   }
 
-  /// <summary>
-  /// Returns whether all references are in the package manifest already.
-  /// </summary>
-  /// <returns></returns>
-  private Boolean AreAllReferencesInManifest()
-  {
-    ThreadHelper.ThrowIfNotOnUIThread();
+  ///// <summary>
+  ///// Returns whether all references are in the package manifest already.
+  ///// </summary>
+  ///// <returns></returns>
+  //private Boolean AreAllReferencesInManifest()
+  //{
+  //  ThreadHelper.ThrowIfNotOnUIThread();
 
-    try
-    {
-      Manifest manifest = this.DTE.GetManifest();
+  //  try
+  //  {
+  //    Manifest manifest = this.DTE.GetManifest();
 
-      string nucleusReferencePath = GetReferencePath();
+  //    string nucleusReferencePath = GetReferencePath();
 
-      if (String.IsNullOrEmpty(nucleusReferencePath)) return false;
+  //    if (String.IsNullOrEmpty(nucleusReferencePath)) return false;
 
-      if (this.DTE.SelectedItems.Item(1).Project?.Object is not VSLangProj.VSProject project) return false;
+  //    if (this.DTE.SelectedItems.Item(1).Project?.Object is not VSLangProj.VSProject project) return false;
 
-      List<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.Binaries);
-      foreach (VSLangProj.Reference reference in project.References)
-      {
-        // find any references that are not part of .net core, are not shipped with Nucleus
-        if (!reference.Path.StartsWith(DOTNET_INSTALL_PATH, StringComparison.OrdinalIgnoreCase) && !IsShippedWithNucleus(reference, nucleusReferencePath))
-        {
-          // return false if there are any reference assemblies which are not already in the manifest
-          List<Models.ProjectReference> referenceFiles = GetAssemblyFiles(GetProjectOutputPath(project), reference);
-          if (referenceFiles
-            .Any(reference => !manifestFiles.Any(manifestFile => System.IO.Path.GetFileName(manifestFile.FileName).Equals(reference.FileName, StringComparison.OrdinalIgnoreCase))))
+  //    IEnumerable<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.Binaries);
+  //    foreach (VSLangProj.Reference reference in project.References)
+  //    {
+  //      // find any references that are not part of .net core, are not shipped with Nucleus
+  //      if (!reference.Path.StartsWith(DOTNET_INSTALL_PATH, StringComparison.OrdinalIgnoreCase) && !IsShippedWithNucleus(reference, nucleusReferencePath))
+  //      {
+  //        // return false if there are any reference assemblies which are not already in the manifest
+  //        List<Models.ProjectReference> referenceFiles = GetAssemblyFiles(GetProjectOutputPath(project), reference);
+  //        if (referenceFiles
+  //          .Any(reference => !manifestFiles.Any(manifestFile => System.IO.Path.GetFileName(manifestFile.FileName).Equals(reference.FileName, StringComparison.OrdinalIgnoreCase))))
 
-          //if (manifestFiles.Any(file => !referenceFiles.Any(referenceFile => referenceFile.FileName.Equals(System.IO.Path.GetFileName(file.FileName), StringComparison.OrdinalIgnoreCase))))
-          {
-            return false;
-          }
-        }
-      }
-    }
-    catch (InvalidOperationException)
-    {
-      return false;
-    }
+  //        //if (manifestFiles.Any(file => !referenceFiles.Any(referenceFile => referenceFile.FileName.Equals(System.IO.Path.GetFileName(file.FileName), StringComparison.OrdinalIgnoreCase))))
+  //        {
+  //          return false;
+  //        }
+  //      }
+  //    }
+  //  }
+  //  catch (InvalidOperationException)
+  //  {
+  //    return false;
+  //  }
 
-    return true;
-  }
+  //  return true;
+  //}
 
   /// <summary>
   /// Return whether the specified reference is shipped in the Nucleus install.

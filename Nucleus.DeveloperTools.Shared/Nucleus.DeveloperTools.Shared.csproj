@@ -2,6 +2,7 @@
   <Import Project="..\Nucleus.DeveloperTools.Vsix\developertools.build.targets" />
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="license.txt" />

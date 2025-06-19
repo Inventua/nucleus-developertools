@@ -5,6 +5,9 @@ using System.Linq;
 
 namespace Nucleus.DeveloperTools.VisualStudio.Commands;
 
+/// <summary>
+/// Command to add selected files to the package.xml (manifest) file in a Nucleus extension project.
+/// </summary>
 [Command(PackageIds.AddToPackageCommand)]
 internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
 {
@@ -25,7 +28,7 @@ internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
       Manifest manifest = this.DTE.GetManifest();
       if (!manifest.IsValidPackage()) return;
 
-      List<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.ContentFiles);
+      IEnumerable<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.ContentFiles);
 
       foreach (string fileToAdd in selectedFiles)
       {
@@ -38,15 +41,23 @@ internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
       await this.DTE.UpdateManifest(manifest);
     }
   }
-  
+
+  /// <summary>
+  /// Called before the command is executed to determine if the command should be visible and enabled.
+  /// </summary>
+  /// <param name="e"></param>
   protected override void BeforeQueryStatus(EventArgs e)
   {
     ThreadHelper.ThrowIfNotOnUIThread();
     this.Command.Visible = CanExecute();
 
     base.BeforeQueryStatus(e);
-  }  
+  }
 
+  /// <summary>
+  /// Returns whether the command can be executed based on the current state of the project and current file selections in the solution explorer.
+  /// </summary>
+  /// <returns></returns>
   public Boolean CanExecute()
   {
     try
@@ -56,7 +67,7 @@ internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
     }
     catch (System.IO.FileNotFoundException)
     {
-      // if package.xml was not found treat the project as "not a nucleus extension", so no error is reported, 
+      // if package.xml was not found treat the project as "not a nucleus extension". No error is reported, 
       // we just don't enable any Nucleus extensions.
       return false;
     }
@@ -66,9 +77,7 @@ internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
     }
       
     return false;
-  }
-
-  
+  }   
 
   /// <summary>
   /// Returns whether all selected files ares in the package manifest already.
@@ -84,9 +93,9 @@ internal sealed class AddToPackageCommand : BaseCommand<AddToPackageCommand>
     {        
       Manifest manifest = this.DTE.GetManifest();
 
-      List<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.ContentFiles);
-      List<string> packageFileNames = manifestFiles.Select(file => file.FileName).ToList();
-      List<string> selectedFileNames = this.DTE.GetSelectedFiles(projectFolder);
+      IEnumerable<ManifestFile> manifestFiles = manifest.Files(Manifest.ManifestFilesFilters.ContentFiles);
+      IEnumerable<string> packageFileNames = manifestFiles.Select(file => file.FileName);
+      IEnumerable<string> selectedFileNames = this.DTE.GetSelectedFiles(projectFolder);
 
       foreach (string selectedFile in selectedFileNames)
       {
