@@ -51,8 +51,7 @@ namespace Nucleus.DeveloperTools.MSBuild
 
         if (manifest.IsValidPackage())
         {
-
-          X509Store x509Store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
+          X509Store x509Store = new(StoreName.My, StoreLocation.CurrentUser);
           x509Store.Open(OpenFlags.OpenExistingOnly);
           
           X509Certificate2Collection x509Certificate2Collection = x509Store.Certificates.Find(X509FindType.FindBySerialNumber, this.CertificateIdentity.ItemSpec, validOnly: false);
