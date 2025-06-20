@@ -132,7 +132,7 @@ public class Manifest
     }
 
     stream.Position = 0; // Reset the entry stream position
-    using (StreamWriter writer = new(stream, System.Text.Encoding.UTF8, -1, true)) 
+    using (StreamWriter writer = new(stream, System.Text.Encoding.UTF8, 4096, true)) 
     {
       writer.Write(this.ToString());
       stream.SetLength(stream.Position);
