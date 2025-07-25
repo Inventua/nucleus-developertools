@@ -132,12 +132,13 @@ public class GetPackageAssemblies : Microsoft.Build.Utilities.Task
       else
       {
         // Check if a file with the same name, but with a fingerprint was found        
-        IEnumerable<FileInfo> files = assembliesFolder.EnumerateFiles(searchPattern, SearchOption.AllDirectories);
+        IEnumerable<FileInfo> files = assembliesFolder.EnumerateFiles(searchPattern, SearchOption.AllDirectories)
+          .OrderBy(file => file.LastWriteTime);
 
-        if (files.Count() == 1)
+        if (files.Count() >= 1)
         {
           // a file with the same name, but with a fingerprint was found, return it instead
-          fileName = files.First().FullName.Substring(assembliesFolder.FullName.Length);
+          fileName = files.Last().FullName.Substring(assembliesFolder.FullName.Length);
         }
       }
     }
