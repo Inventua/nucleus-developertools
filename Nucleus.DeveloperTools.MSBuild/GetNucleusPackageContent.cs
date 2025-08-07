@@ -65,37 +65,31 @@ public class GetNucleusPackageContent : Microsoft.Build.Utilities.Task
         {
           result = false;
         }
-        ;
 
         if (!AnalyzeManifestPackageId(manifest))
         {
           result = false;
         }
-        ;
 
         if (!AnalyzeManifestPackageName(manifest))
         {
           result = false;
         }
-        ;
 
         if (!AnalyzeManifestPublisher(manifest))
         {
           result = false;
         }
-        ;
 
         if (!AnalyzeManifestPackageVersion(manifest))
         {
           result = false;
         }
-        ;
 
         if (!AnalyzeManifestComponents(manifest))
         {
           result = false;
         }
-        ;
       }
       else
       {
