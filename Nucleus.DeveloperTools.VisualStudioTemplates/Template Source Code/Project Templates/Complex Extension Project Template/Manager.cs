@@ -74,7 +74,7 @@ public class $nucleus.extension.name$Manager
 	/// </summary>
 	/// <param name="module"></param>
 	/// <returns></returns>
-	public async Task<IList<$nucleus.extension.model_class_namespace$$nucleus.extension.model_class_name$>> List(PageModule module)
+	public async Task<List<$nucleus.extension.model_class_namespace$$nucleus.extension.model_class_name$>> List(PageModule module)
 	{
 		using (I$nucleus.extension.name$DataProvider provider = this.DataProviderFactory.CreateProvider<I$nucleus.extension.name$DataProvider>())
 		{

@@ -37,7 +37,7 @@ public class $nucleus.extension.name$DataProvider : Nucleus.Data.EntityFramework
 			.FirstOrDefaultAsync();
 	}
 
-	public async Task<IList<$nucleus.extension.model_class_namespace$$nucleus.extension.model_class_name$>> List(PageModule pageModule)
+	public async Task<List<$nucleus.extension.model_class_namespace$$nucleus.extension.model_class_name$>> List(PageModule pageModule)
 	{
 		return await this.Context.$nucleus.extension.model_class_name$s
 			.Where($nucleus.extension.model_class_name.camelcase$ => EF.Property<Guid>($nucleus.extension.model_class_name.camelcase$, "ModuleId") == pageModule.Id)
