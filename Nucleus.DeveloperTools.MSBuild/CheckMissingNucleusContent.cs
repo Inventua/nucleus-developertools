@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.Linq;
-using Microsoft.Build.Framework;
+﻿using Microsoft.Build.Framework;
 using Nucleus.DeveloperTools.MSBuild.Properties;
 using Nucleus.DeveloperTools.Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nucleus.DeveloperTools.MSBuild;
 

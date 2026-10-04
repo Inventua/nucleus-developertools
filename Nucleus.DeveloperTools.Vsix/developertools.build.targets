@@ -11,9 +11,9 @@
     The version also has to be manually updated in:
     - source.extension.vsixmanifest 
     - Nucleus.DeveloperTools.VisualStudio.TemplateWizard\Properties\AssemblyInfo.cs  
-    - Nucleus.DeveloperTools.VisualStudioTemplates\Template Source Code\**\*.vstemplate
+    - Nucleus.DeveloperTools.VisualStudioTemplates\Template Source Code\**\*.vstemplate		
     -->
-    <VersionPrefix>3.0.1.0</VersionPrefix>
+    <VersionPrefix>4.0.0.0</VersionPrefix>
     <Authors>Inventua Pty Ltd</Authors>
     <Product>Nucleus</Product>
     <Copyright>(c) Inventua Pty Ptd</Copyright>

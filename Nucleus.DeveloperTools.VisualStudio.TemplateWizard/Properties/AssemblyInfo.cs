@@ -1,16 +1,15 @@
 ﻿using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Nucleus Developer Tools for Visual Studio")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("Nucleus Developer Tools for Visual Studio - Template Wizard")]
+[assembly: AssemblyDescription("Nucleus project template wizard for Visual Studio.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Microsoft")]
+[assembly: AssemblyCompany("Inventua Pty Ltd")]
 [assembly: AssemblyProduct("Nucleus")]
-[assembly: AssemblyCopyright("Copyright © Inventua 2025")]
+[assembly: AssemblyCopyright("Copyright © Inventua 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -32,5 +31,5 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("3.0.1.0")]
-[assembly: AssemblyFileVersion("3.0.1.0")]
+[assembly: AssemblyVersion("4.0.0.0")]
+[assembly: AssemblyFileVersion("4.0.0.0")]
