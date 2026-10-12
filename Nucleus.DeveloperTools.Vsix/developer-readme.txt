@@ -33,7 +33,7 @@ with outputs from referenced projects, but do not automatically include the Nucl
 (Nuclueus.DeveloperTools.Vsix file).
 
 2.  The project and item templates are packaged into ZIP files by Nucleus.DeveloperTools.VisualStudioTemplates/templates.build.targets
-when you are using that project to debug the templates in isolation.  The main proejct build packaging project is "Nucleus.DeveloperTools.Vsix", 
+when you are using that project to debug the templates in isolation.  The main project build packaging project is "Nucleus.DeveloperTools.Vsix", 
 which also zips and copies the templates files in Nucleus.DeveloperTools.Vsix\vsix.build.targets.
 
 ISSUES
