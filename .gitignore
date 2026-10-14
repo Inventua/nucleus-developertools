@@ -378,3 +378,5 @@ FodyWeavers.xsd
 /Nucleus.DeveloperTools.Vsix/ProjectTemplates/Layout Extension.zip
 /Nucleus.DeveloperTools.Vsix/ProjectTemplates/Simple Extension.zip
 /Nucleus.DeveloperTools.Vsix/module.build.targets
+/Nucleus.DeveloperTools.VisualStudio.TemplateWizard/Nucleus.DeveloperTools.snk
+/Nucleus.DeveloperTools.Vsix/Nucleus.DeveloperTools.snk

@@ -54,7 +54,6 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Include="Nucleus.DeveloperTools.pfx" />
 
     <Content Include="license.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

@@ -34,7 +34,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>..\Nucleus.DeveloperTools.Vsix\Nucleus.DeveloperTools.pfx</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>Nucleus.DeveloperTools.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Nucleus.DeveloperTools.pfx" />
+    <None Include="Nucleus.DeveloperTools.snk" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="ProjectWizardForm.resx">

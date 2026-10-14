@@ -53,7 +53,6 @@
   <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
   
   <ItemGroup>
-    <None Include="Nucleus.DeveloperTools.pfx" />
 
     <Content Include="license.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -107,11 +106,6 @@
   <PropertyGroup Label="Normalize Nucleus Environment Variables">
     <NUCLEUS_PATH>$([MSBuild]::EnsureTrailingSlash('$(NUCLEUS_PATH)'))</NUCLEUS_PATH>
     <NUCLEUS_PUBLISH_PATH>$([MSBuild]::EnsureTrailingSlash('$(NUCLEUS_PUBLISH_PATH)'))</NUCLEUS_PUBLISH_PATH>
-  </PropertyGroup>
-
-  <PropertyGroup Label="Signing (strong name)">
-    <SignAssembly>True</SignAssembly>
-    <AssemblyOriginatorKeyFile>..\Nucleus.DeveloperTools.Vsix\Nucleus.DeveloperTools.pfx</AssemblyOriginatorKeyFile>
   </PropertyGroup>
 
   <ItemGroup>
