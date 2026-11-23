@@ -167,7 +167,11 @@ namespace Nucleus.DeveloperTools.Analyzers
 
     private static Boolean FindPackageFile(string path)
     {
-#pragma warning disable RS1035 // Do not use APIs banned for analyzers
+      if (String.IsNullOrEmpty(path)) return false;
+
+#pragma warning disable RS1035 // disable warning: Do not use APIs banned for analyzers
+      if (!System.IO.Directory.Exists(path)) return false;
+
       if (System.IO.Directory.EnumerateFiles(path, "package.xml").Any())
       {
         // found package.xml

@@ -18,8 +18,8 @@
     <Content Include="license.txt" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Inventua.Nucleus.Packaging" Version="4.0.0.0" />    
+  <ItemGroup>    
+		<PackageReference Include="Inventua.Nucleus.Packaging" Version="4.0.0" />    
 		<PackageReference Include="Microsoft.Build.Utilities.Core" Version="18.10.1" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
   </ItemGroup>
